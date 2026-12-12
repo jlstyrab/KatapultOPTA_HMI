@@ -868,3 +868,9 @@ nodens adress i dialogen; lösenläget på i Katapult.
 ## Panelram (2026-11-08)
 
 Fast band överst i panelläge: logga, kortets namn (scenväljaren) och klocka. Slås på i byggläget "Panelram…" och sparas i `scenes/panelram.json`, som `api/opta_hmi.py` tar med i paketet. I Opta-läge visas Optans klocka (gul vid tidsvarning), i Katapult-läge plattans (appen lägger till `?panel=1`). En logga per Katapult-nod.
+
+## Appikon (2026-12-12)
+
+Appen hade ingen egen ikon (Android-roboten). Nu: orange Katapult-blixt (#F58220) på vit botten, Johans val — lik dekalen. Formen är plattformens `KatapultMark` (`frontend/src/components/KatapultLogo.tsx`), 18 % bredare och centrerad. Adaptiv ikon som ren vektor (`res/mipmap-anydpi-v26/ic_launcher.xml` + `res/drawable/ic_launcher_foreground.xml`), inga PNG-filer och inga bibliotek. Samma form är plattformens flikikon (`frontend/src/app/icon.svg`).
+
+Samma bygge: Katapult-lägets adress får `http://` framför om schemat saknas. Utan det tolkade `Uri` "192.168.1.109:10000/scada" som schema + opak del, och `appendQueryParameter` tappade port och sökväg (loggen visade `laddar Katapult 192.168.1.109:?panel=1`).

@@ -278,7 +278,10 @@ class MainActivity : Activity() {
 
     /** K1: Katapult-nodens egna driftkort i samma skal. Ingen Opta, ingen bindning. */
     private fun loadKatapult() {
+        // Utan schema tolkar Uri "192.168.1.109:10000/scada" som schema + opak del
+        // och tappar port och sökväg (blev "192.168.1.109:?panel=1", 2026-12-12).
         val url = (prefs.getString("kat_scada_url", "") ?: "").trim()
+            .let { if (it.isNotEmpty() && !it.contains("://")) "http://$it" else it }
         currentIp = null
         bindTo(null, "Katapult-läge")
         if (url.isEmpty()) { openSettings("Katapult-läge: ange adressen till nodens driftkort."); return }
